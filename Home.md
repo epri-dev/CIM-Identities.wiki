@@ -4,6 +4,8 @@ This repository contains some sample Java programs and SQL code to help with cre
 
 ###Using GitHub###
 
+*apologies that the screenshots are from the EPRI-Substation-Simulator project*
+
 ####Getting Started####
 
 If you're new to GitHub, the first thing you should do is download the GitHub Desktop app here: [GitHub Desktop Download] (https://desktop.github.com/) 
@@ -20,7 +22,7 @@ The tree at the top of the screen shows a history of branches, changes, and merg
 
 ####Merging Your Project####
 
-Open the GitHub desktop app.  Select the EPRI-Substation-Simulator repository.  The middle screen of the app should show any changes you've made to the folder, or read "No local changes" if no edits have been made.  Give your commit a summary and description, and select "Commit to Master."  When it's finished loading, click "Sync" toward the upper right-hand corner.
+Open the GitHub desktop app.  Select the CIM-Identities repository.  The middle screen of the app should show any changes you've made to the folder, or read "No local changes" if no edits have been made.  Give your commit a summary and description, and select "Commit to Master."  When it's finished loading, click "Sync" toward the upper right-hand corner.
 
 ![Committing](https://github.com/emmakbat/EPRI-Wiki-Images/blob/master/Committing.PNG)
 
