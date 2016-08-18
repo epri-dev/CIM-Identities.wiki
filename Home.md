@@ -2,6 +2,12 @@ Welcome to the CIM-Identities wiki!
 
 This repository contains some sample Java programs and SQL code to help with creating an easily accessible database from the CIM model. In combination with the [documentation] (https://electricpowerresearch-my.sharepoint.com/personal/ggray_epri_com/_layouts/15/WopiFrame.aspx?sourcedoc={F2AA68F1-727D-4985-B763-D1EB1BFFF55F}&file=CIM-Identities&action=default&d=wf2aa68f1727d4985b763d1eb1bfff55f&e=5%3Af4c9e052938c48f2a899ce00f96c390e&RootFolder=%2fpersonal%2fggray_epri_com%2fDocuments%2fCIM-Identities) this is a comprehensive guide demonstrating creation of the CIM database and establishing a connection to a Java Swing form. Future applications include the potential for a web service.
 
+Prerequisites:
+
+1. Basic understanding of SQL and PostgreSQL. Some SQL code is provided but not exhaustively explained.
+2. Basic understanding of Java
+3. Download [Netbeans] (https://netbeans.org/downloads/) and [PostgreSQL] (https://www.postgresql.org/download/) if you haven't already.
+
 ###Using GitHub###
 
 *apologies that the screenshots are from the EPRI-Substation-Simulator project*
