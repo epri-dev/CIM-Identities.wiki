@@ -4,14 +4,26 @@ This repository contains some sample Java programs and SQL code to help with cre
 
 ###Using GitHub###
 
+####Getting Started####
+
 If you're new to GitHub, the first thing you should do is download the GitHub Desktop app here: [GitHub Desktop Download] (https://desktop.github.com/) 
 
 Once the app is installed, open it and log in to your GitHub account. Follow the tutorial if you'd like. Then, go to the repository homepage. Click "Clone or Download," and select "Open in Desktop." The app has created a GitHub folder within your Documents folder; let it clone the repository there for ease of access. This may take some time.
 
 ![Cloning the project](https://github.com/emmakbat/EPRI-Wiki-Images/blob/master/Substation%20GitHub%20Home.PNG)
 
-When it's through, a copy of the entire project should be stored on your computer. Any edits you make are to this copy, and you'll have to use a pull request to merge your edits to the main repository, known as the master branch. The app's tutorial explains this somewhat, and an explanation more specific to Unity projects is available [here.](https://github.com/idlehanz/EPRI-Substation-Simulator/wiki/Using-the-Programs-Together#using-github-with-unity)
+When it's through, a copy of the entire project should be stored on your computer. Any edits you make are to this copy, and you'll have to commit and sync to merge your edits to the main repository, known as the master branch.
 
 The tree at the top of the screen shows a history of branches, changes, and merges. The open circle at the end shows pending changes you've made locally; if there are none, it gives the option of opening the repository in your file explorer, where you can make changes.
 
 ![The desktop app](https://github.com/emmakbat/EPRI-Wiki-Images/blob/master/GitHub%20Desktop%20App.PNG) 
+
+####Merging Your Project####
+
+Open the GitHub desktop app.  Select the EPRI-Substation-Simulator repository.  The middle screen of the app should show any changes you've made to the folder, or read "No local changes" if no edits have been made.  Give your commit a summary and description, and select "Commit to Master."  When it's finished loading, click "Sync" toward the upper right-hand corner.
+
+![Committing](https://github.com/emmakbat/EPRI-Wiki-Images/blob/master/Committing.PNG)
+
+To check that your commit did in fact sync with the main GitHub repository, find the icon of a square with an arrow pointing toward the right-hand corner labeled "GitHub." The alt text should read "View this commit on github.com." When clicked, the icon should take you to a webpage documenting your commit.
+
+You are officially a contributor. 
