@@ -5,18 +5,15 @@
 4. [Creating the Database](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-database)
 5. [Creating Data Entry Form with Java](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-a-data-entry-form-with-java)
 
-[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Software Needed
 * [PostgreSQL](https://www.postgresql.org/)
 * [Java](https://www.java.com/en/)
 * [Netbeans and JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk-netbeans-jsp-142931.html)
 
-[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Overview
 
 People that support the Common Information Model (CIM) for the utility industry (the data model behind International Electrotechnical Commission standards, IEC 61970, IEC 61968, and IEC 62325) are often asked, "Can you use the CIM to define a database schema?" The answer is that technically, yes. In fact, the data model is expressed in unified modeling language (UML) and maintained in Sparx Systems Enterprise Architect. The data model contains all of the classes, attributes, and relationships between the classes such as associations, compositions, and inheritance one might expect to find in a data model. However, programmers and database managers know that there is more to the design of a database than simple converting UML into data definition language (DDL). However, that being said, having an example of how this might be done is a useful exercise in seeing the CIM applied in a practical manner. To this end the Electric Power Research Institute (EPRI) has created an example application that takes one of the basic constructs of the CIM; the way identities are managed, and creating both the database schema to support this application, and some example code to support an application that uses this simple database.  
  
-[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Understanding CIM Identities 
  
 The first thing that the reader should understand about the CIM is how identities are managed. Primarily identities are managed using the IdentifiedObject class, which contains the attribute mRID. mRID is the abbreviation for master resource identification. By definition, (although not by datatype) the mRID is supposed to be a globally unique identifier (GUID). Technically it is defined as a string, but most application restrict the datatype to be a GUID, and for the purposes of this application, this is how mRID is defined.  
@@ -24,8 +21,7 @@ The first thing that the reader should understand about the CIM is how identitie
 The other means to manage identities is by use of the Names class. The Names class has an attribute of name  optional associations to the NameType class, and the NameTypeAuthority class. The use of the Names class enables uniquely identifying an entity when a GUID is not available. By rule, in the CIM one must use either IdentifiedObject or the Names class. However, they may also be used together. This can be helpful because not only can one see the unique GUID that has been applied to an entity, one could also manage what the source of this ID was, for example, was this ID provided by the vendor or was this assigned by the utility? For the purposes of this application both are used together. The schema view of the eXtensible Schema Definition (XSD) for this relationship is shown in the figure below. 
  
 ![CIM XSD](http://i.imgur.com/YtkfhcR.png)
- 
-[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
+
 ## Creating the Database 
  
 Each class of the CIM can be converted to a table in a database, where simple categories such as "description" or "name" are represented as columns in the table and dependent classes are represented as new tables linked to the parent by a foreign key. The Identity table should contain a GUID – ideally the mRID – and, for data entry via a form, some means of indexing. This GUID will be the primary key for the Identity table, and the foreign key passed down to dependent tables. 
@@ -114,4 +110,28 @@ Once you've constructed a method that can retrieve or send data, it can be calle
 
 To create use a pre-built version of this, navigate to CIM-Identities/SQL and Java code docs/DataEntry/dist/DataEntry.jar and enter your password (assuming you have already launched the executable to create the tables).  Again, if you encounter a "No suitable driver found" error, this means you must first launch the executable CIM-Identities/SQL and Java code docs/DataEntry/dist/lib/postgresql-9.2-1002.jdbc4.jar.
 
-[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
+## Remote access via Web Application
+
+Up until now, the tutorial has been assuming that the user is accessing and modifying the database that is hosted on their local machine.  This is fine, however, in the real world it is much more likely that a database would be hosted on a server either hosted in-house or at a remote location.  Therefore, the next logical step in this process is to create a database that can be accessed remotely.  
+
+Some effort has been made towards implementation as a SOAP-based web service using the server Glassfish. The handling code from the prior Java form project was used as a web method, and a Java servlet was used to communicate between the web methods and a JSP page that displayed a more basic version of the Swing form design, written as HTML. Further development along this line could consist of improving the HTML design, and potentially using JSTL markup to populate HTML comboboxes to make the web form more equivalent to its Swing counterpart. Or perhaps there is some better architecture entirely for implementing database access as a web service.
+
+### Configuring your PostgreSQL Database for Remote Access
+
+On the PostgreSQL database server, by default, you’ll notice the following records towards the end of the C:\Program Files\PostgreSQL\9.6\data\pg_hba.conf. As indicated below, it accepts connections only from the localhost.
+
+    # IPv4 local connections:
+    host    all         all         127.0.0.1/32          md5
+    # IPv6 local connections:
+    host    all         all         ::1/128               md5
+
+Add the following line to the pg_hba.conf server. This will allow connection from “144.58.246.143” ip-address (This is the client in our example). If you want to allow connection from multiple client machines on a specific network, specify the network address here in the CIDR-address format.
+
+    host    all         all         144.58.246.143/24    md5
+
+Next, you'll want to change the listen address in postgresql.conf.  By default this is typically "localhost" so change this to 
+    listen_addresses = '*'
+
+Finally, you'll want to make sure your Firewall is set up to allow connections from whichever port you use (by default, this is port #5432) by changing your "Inbound Rule" to allow TCP connections from that port.
+
+![Firewall](http://i.imgur.com/KJMEgMs.png)
