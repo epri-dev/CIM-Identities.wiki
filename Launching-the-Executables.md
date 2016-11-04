@@ -6,6 +6,7 @@
 5. [Creating Data Entry Form with Java](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-a-data-entry-form-with-java)
 6. [Remote Access via Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#remote-access-via-web-application)
   * [Configuring your PostgreSQL Database for Remote Access](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#configuring-your-postgresql-database-for-remote-access) 
+  * [Creating the Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-web-application)
 
 ## Software Needed
 * [PostgreSQL](https://www.postgresql.org/)
