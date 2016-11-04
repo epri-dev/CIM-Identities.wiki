@@ -1,4 +1,9 @@
 # Getting started
+1. [Software Needed](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#software-needed)
+2. [Overview](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#overview)
+3. [Understanding CIM Identities](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#understanding-cim-identities)
+4. [Creating the Database](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-database)
+5. [Creating Data Entry Form with Java](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-a-data-entry-form-with-java)
 
 ## Software Needed
 * [PostgreSQL](https://www.postgresql.org/)
