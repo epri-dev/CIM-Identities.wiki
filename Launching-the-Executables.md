@@ -11,6 +11,7 @@
 * [PostgreSQL](https://www.postgresql.org/)
 * [Java](https://www.java.com/en/)
 * [Netbeans and JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk-netbeans-jsp-142931.html)
+* [Glassfish](http://www.oracle.com/technetwork/middleware/glassfish/downloads/index.html)
 
 ## Overview
 
@@ -145,3 +146,10 @@ Finally, you'll want to make sure your Firewall is set up to allow connections f
 ![Firewall](http://i.imgur.com/KJMEgMs.png)
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
+
+### Creating the Web Application
+
+Unfortunately, creating a web application isn't as simple as launching an executable as seen with the Java Swing Application.  However, you can download the entire source directory found at CIM-Identities/WebDataEntry/.  The reason for that is, as explained by [Oracle](https://blogs.oracle.com/chengfang/entry/how_to_run_a_war):
+
+> A war file contains JSP pages, Servlet classes, static html files, and other java classes and resources.  It has to live inside of a container provided by application/web servers, just as applets are managed by a browser.  For example, you can download and install Glassfish, Tomcat, or Jboss. 
+
