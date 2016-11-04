@@ -126,7 +126,7 @@ On the PostgreSQL database server, by default, you’ll notice the following rec
     # IPv6 local connections:
     host    all         all         ::1/128               md5
 
-Add the following line to the pg_hba.conf server. This will allow connection from “144.58.246.143” ip-address (This is the client in our example). If you want to allow connection from multiple client machines on a specific network, specify the network address here in the CIDR-address format.
+Add the following line to the pg_hba.conf server. This will allow connection from “144.58.246.143” ip-address (This is the client in our example). If you want to allow connection from multiple client machines on a specific network, specify the network address here in the CIDR-address format.  See the [PostgreSQL Tutorial](https://www.postgresql.org/docs/9.1/static/auth-pg-hba-conf.html) for more information on connecting multiple hosts to the client machine.
 
     host    all         all         144.58.246.143/24    md5
 
