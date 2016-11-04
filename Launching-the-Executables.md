@@ -11,7 +11,7 @@
 ## Software Needed
 * [PostgreSQL](https://www.postgresql.org/)
 * [Java](https://www.java.com/en/)
-* [Netbeans and JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk-netbeans-jsp-142931.html)
+* [NetBeans and JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk-netbeans-jsp-142931.html)
 * [Glassfish](http://www.oracle.com/technetwork/middleware/glassfish/downloads/index.html)
 
 ## Overview
