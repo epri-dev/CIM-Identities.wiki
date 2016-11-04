@@ -150,7 +150,7 @@ Finally, you'll want to make sure your Firewall is set up to allow connections f
 
 ### Creating the Web Application
 
-Unfortunately, creating a web application isn't as simple as launching an executable as seen with the Java Swing Application.  However, you can download the entire source directory found at CIM-Identities/WebDataEntry/.  The reason for that is, as explained by [Oracle](https://blogs.oracle.com/chengfang/entry/how_to_run_a_war):
+Unfortunately, creating a web application isn't as simple as launching an executable as seen with the Java Swing Application.  However, you can download the entire source directory found at [CIM-Identities/WebDataEntry](https://github.com/epri-dev/CIM-Identities/tree/master/WebDataEntry).  The reason for that is, as explained by [Oracle](https://blogs.oracle.com/chengfang/entry/how_to_run_a_war):
 
 > A war file contains JSP pages, Servlet classes, static html files, and other java classes and resources.  It has to live inside of a container provided by application/web servers, just as applets are managed by a browser.  For example, you can download and install Glassfish, Tomcat, or Jboss. 
 
@@ -168,7 +168,7 @@ Click "Next" and "Finish" and let it begin putting your project together.  Once 
 
 ![New JSP file](http://i.imgur.com/A6eh7FS.png)
 
-This JSP file is going to be a mixture of HTML, CSS, Java, and Javascript.  CIM-Identities/WebDataEntry/web/index.jsp is the one used for this project, and you can get an idea for how to create your own JSP from there.  JSPs work similar to PHP files, where you use code to dynamically alter content of a web page.  You can create what is called "Code Islands" to execute certain tasks in between elements of HTML.  In this project, index.jsp was used in combination with CIM-Identities/WebDataEntry/src/java/WebDataEntry/pdlo/jsp/DBConn.java to replicate a pared-down version of the Swing Application using a web interface.
+This JSP file is going to be a mixture of HTML, CSS, Java, and Javascript.  [Index.jsp](https://github.com/epri-dev/CIM-Identities/blob/master/WebDataEntry/web/index.jsp) is the one used for this project, and you can get an idea for how to create your own JSP from there.  JSPs work similar to PHP files, where you use code to dynamically alter content of a web page.  You can create what is called "Code Islands" to execute certain tasks in between elements of HTML.  In this project, index.jsp was used in combination with [DBConn.java](https://github.com/epri-dev/CIM-Identities/blob/master/WebDataEntry/src/java/WebDataEntry/pdlo/jsp/DBConn.java) to replicate a pared-down version of the Swing Application using a web interface.
 
 Note that rather than use the GUI to establish a connection to the Database, code is used to make that connection instead.  This code could be further altered so that rather than hardcode in the credentials, a page is launched on startup requiring credentials to be put in.  In this case, it may be easier purchase DNS service for the machine you are logging into and then modify the code to require user input for host-machine name and database password.
 
