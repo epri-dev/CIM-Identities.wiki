@@ -133,6 +133,8 @@ Add the following line to the ***pg_hba.conf*** server. This will allow connecti
 Next, you'll want to change the listen address in ***postgresql.conf***.  By default this is typically "localhost" so change this to 
     listen_addresses = '*'
 
+![Editing the config file](http://i.imgur.com/NRNXBan.png)
+
 Finally, you'll want to make sure your Firewall is set up to allow connections from whichever port you use (by default, this is port #5432) by changing your "Inbound Rule" to allow TCP connections from that port.
 
 ![Firewall](http://i.imgur.com/KJMEgMs.png)
