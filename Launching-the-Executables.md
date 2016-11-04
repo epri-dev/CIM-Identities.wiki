@@ -5,15 +5,18 @@
 4. [Creating the Database](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-database)
 5. [Creating Data Entry Form with Java](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-a-data-entry-form-with-java)
 
+[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Software Needed
 * [PostgreSQL](https://www.postgresql.org/)
 * [Java](https://www.java.com/en/)
 * [Netbeans and JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk-netbeans-jsp-142931.html)
 
+[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Overview
 
 People that support the Common Information Model (CIM) for the utility industry (the data model behind International Electrotechnical Commission standards, IEC 61970, IEC 61968, and IEC 62325) are often asked, "Can you use the CIM to define a database schema?" The answer is that technically, yes. In fact, the data model is expressed in unified modeling language (UML) and maintained in Sparx Systems Enterprise Architect. The data model contains all of the classes, attributes, and relationships between the classes such as associations, compositions, and inheritance one might expect to find in a data model. However, programmers and database managers know that there is more to the design of a database than simple converting UML into data definition language (DDL). However, that being said, having an example of how this might be done is a useful exercise in seeing the CIM applied in a practical manner. To this end the Electric Power Research Institute (EPRI) has created an example application that takes one of the basic constructs of the CIM; the way identities are managed, and creating both the database schema to support this application, and some example code to support an application that uses this simple database.  
  
+[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Understanding CIM Identities 
  
 The first thing that the reader should understand about the CIM is how identities are managed. Primarily identities are managed using the IdentifiedObject class, which contains the attribute mRID. mRID is the abbreviation for master resource identification. By definition, (although not by datatype) the mRID is supposed to be a globally unique identifier (GUID). Technically it is defined as a string, but most application restrict the datatype to be a GUID, and for the purposes of this application, this is how mRID is defined.  
@@ -22,6 +25,7 @@ The other means to manage identities is by use of the Names class. The Names cla
  
 ![CIM XSD](http://i.imgur.com/YtkfhcR.png)
  
+[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Creating the Database 
  
 Each class of the CIM can be converted to a table in a database, where simple categories such as "description" or "name" are represented as columns in the table and dependent classes are represented as new tables linked to the parent by a foreign key. The Identity table should contain a GUID – ideally the mRID – and, for data entry via a form, some means of indexing. This GUID will be the primary key for the Identity table, and the foreign key passed down to dependent tables. 
@@ -32,6 +36,7 @@ Above is a reverse engineered UML model representing the database, with the fore
  
 For a premade version of this, navigate to SQL and Java code docs/CreateTable/dist and launch the CreateTable.jar executable.  Please note, however, that you may first need to execute the driver file: CIM-Identities/SQL and Java code docs/CreateTable/dist/lib/postgresql-9.2-1002.jdbc4.jar. What this does is prompt you for your PostgreSQL password and then creates the aforementioned database, relations and attributes in your local PostgreSQL server.
 
+[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
 ## Creating a Data Entry Form with Java
 
 The next step towards creating a useful database is linking it to a Java entry form.  Eventually Java can be used to create a web service for the database. 
@@ -108,3 +113,5 @@ This will return an ArrayList with all the entries from some column in some tabl
 Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from.
 
 To create use a pre-built version of this, navigate to CIM-Identities/SQL and Java code docs/DataEntry/dist/DataEntry.jar and enter your password (assuming you have already launched the executable to create the tables).  Again, if you encounter a "No suitable driver found" error, this means you must first launch the executable CIM-Identities/SQL and Java code docs/DataEntry/dist/lib/postgresql-9.2-1002.jdbc4.jar.
+
+[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
