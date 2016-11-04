@@ -15,6 +15,7 @@
 
 People that support the Common Information Model (CIM) for the utility industry (the data model behind International Electrotechnical Commission standards, IEC 61970, IEC 61968, and IEC 62325) are often asked, "Can you use the CIM to define a database schema?" The answer is that technically, yes. In fact, the data model is expressed in unified modeling language (UML) and maintained in Sparx Systems Enterprise Architect. The data model contains all of the classes, attributes, and relationships between the classes such as associations, compositions, and inheritance one might expect to find in a data model. However, programmers and database managers know that there is more to the design of a database than simple converting UML into data definition language (DDL). However, that being said, having an example of how this might be done is a useful exercise in seeing the CIM applied in a practical manner. To this end the Electric Power Research Institute (EPRI) has created an example application that takes one of the basic constructs of the CIM; the way identities are managed, and creating both the database schema to support this application, and some example code to support an application that uses this simple database.  
  
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Understanding CIM Identities 
  
 The first thing that the reader should understand about the CIM is how identities are managed. Primarily identities are managed using the IdentifiedObject class, which contains the attribute mRID. mRID is the abbreviation for master resource identification. By definition, (although not by datatype) the mRID is supposed to be a globally unique identifier (GUID). Technically it is defined as a string, but most application restrict the datatype to be a GUID, and for the purposes of this application, this is how mRID is defined.  
@@ -23,6 +24,7 @@ The other means to manage identities is by use of the Names class. The Names cla
  
 ![CIM XSD](http://i.imgur.com/YtkfhcR.png)
 
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Creating the Database 
  
 Each class of the CIM can be converted to a table in a database, where simple categories such as "description" or "name" are represented as columns in the table and dependent classes are represented as new tables linked to the parent by a foreign key. The Identity table should contain a GUID – ideally the mRID – and, for data entry via a form, some means of indexing. This GUID will be the primary key for the Identity table, and the foreign key passed down to dependent tables. 
@@ -33,7 +35,7 @@ Above is a reverse engineered UML model representing the database, with the fore
  
 For a premade version of this, navigate to SQL and Java code docs/CreateTable/dist and launch the CreateTable.jar executable.  Please note, however, that you may first need to execute the driver file: CIM-Identities/SQL and Java code docs/CreateTable/dist/lib/postgresql-9.2-1002.jdbc4.jar. What this does is prompt you for your PostgreSQL password and then creates the aforementioned database, relations and attributes in your local PostgreSQL server.
 
-[Back to top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#getting-started)
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Creating a Data Entry Form with Java
 
 The next step towards creating a useful database is linking it to a Java entry form.  Eventually Java can be used to create a web service for the database. 
@@ -111,12 +113,14 @@ Once you've constructed a method that can retrieve or send data, it can be calle
 
 To create use a pre-built version of this, navigate to CIM-Identities/SQL and Java code docs/DataEntry/dist/DataEntry.jar and enter your password (assuming you have already launched the executable to create the tables).  Again, if you encounter a "No suitable driver found" error, this means you must first launch the executable CIM-Identities/SQL and Java code docs/DataEntry/dist/lib/postgresql-9.2-1002.jdbc4.jar.
 
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Remote access via Web Application
 
 Up until now, the tutorial has been assuming that the user is accessing and modifying the database that is hosted on their local machine.  This is fine, however, in the real world it is much more likely that a database would be hosted on a server either hosted in-house or at a remote location.  Therefore, the next logical step in this process is to create a database that can be accessed remotely.  
 
 Some effort has been made towards implementation as a SOAP-based web service using the server Glassfish. The handling code from the prior Java form project was used as a web method, and a Java servlet was used to communicate between the web methods and a JSP page that displayed a more basic version of the Swing form design, written as HTML. Further development along this line could consist of improving the HTML design, and potentially using JSTL markup to populate HTML comboboxes to make the web form more equivalent to its Swing counterpart. Or perhaps there is some better architecture entirely for implementing database access as a web service.
 
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ### Configuring your PostgreSQL Database for Remote Access
 
 On the PostgreSQL database server, by default, you’ll notice the following records towards the end of the C:\Program Files\PostgreSQL\9.6\data\pg_hba.conf. As indicated below, it accepts connections only from the localhost.
@@ -138,3 +142,5 @@ Next, you'll want to change the listen address in ***postgresql.conf***.  By def
 Finally, you'll want to make sure your Firewall is set up to allow connections from whichever port you use (by default, this is port #5432) by changing your "Inbound Rule" to allow TCP connections from that port.
 
 ![Firewall](http://i.imgur.com/KJMEgMs.png)
+
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
