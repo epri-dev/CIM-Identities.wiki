@@ -17,7 +17,7 @@ The other means to manage identities is by use of the Names class. The Names cla
  
 ![CIM XSD](http://i.imgur.com/YtkfhcR.png)
  
-Creating the Database 
+## Creating the Database 
  
 Each class of the CIM can be converted to a table in a database, where simple categories such as "description" or "name" are represented as columns in the table and dependent classes are represented as new tables linked to the parent by a foreign key. The Identity table should contain a GUID – ideally the mRID – and, for data entry via a form, some means of indexing. This GUID will be the primary key for the Identity table, and the foreign key passed down to dependent tables. 
  
@@ -26,3 +26,80 @@ Each class of the CIM can be converted to a table in a database, where simple ca
 Above is a reverse engineered UML model representing the database, with the foreign keys shown as links.  
  
 For a premade version of this, navigate to SQL and Java code docs/CreateTable/dist and launch the CreateTable.jar executable.  Please note, however, that you may first need to execute the driver file: CIM-Identities/SQL and Java code docs/CreateTable/dist/lib/postgresql-9.2-1002.jdbc4.jar. What this does is prompt you for your PostgreSQL password and then creates the aforementioned database, relations and attributes in your local PostgreSQL server.
+
+## Creating a Data Entry Form with Java
+
+The next step towards creating a useful database is linking it to a Java entry form.  Eventually Java can be used to create a web service for the database. 
+ 
+First create the GUI for the data entry form.  This can be done through the Java Swing class, and NetBeans has a GUI for quickly creating and editing Swing applications.
+
+![Swing Application](http://i.imgur.com/10XlHIy.png)
+
+Next, a connection to the database must be made. This can be done directly in the code, or through a GUI.  If you want to go through the GUI:  In the Projects window, click the "Services" tab, then right click "Database" and select "New Connection," then select PostgreSQL and click next.  
+
+![](http://i.imgur.com/ZyFM9GJ.png)
+
+For PostgreSQL, most of the default information is correct, but you must replace "postgres" with your database name at the end of the JDBC URL, as highlighted below.
+
+![Connection Wizard](http://i.imgur.com/fjYmou3.png)
+
+Complete the connection wizard. Make sure the PostgreSQL JDBC Driver is in your project's library. If it's not there, simply right click "Libraries" in the Projects window to the left and select "Add Library." Select PostgreSQL JDBC Driver from the collection and choose "Add Library."
+
+![Add JDBC Driver](http://i.imgur.com/kTzyQpd.png)
+
+To connect the database to your data entry form, use the code:
+
+    import java.sql.Connection; 
+    import java.sql.DriverManager; 
+    import java.sql.SQLException; 
+    import java.sql.Statement; 
+ 
+    public yourclassname(){ 
+ 
+    \\ init code for data entry form up here 
+ 
+    public void methodname (){  
+  
+      try{ 
+        Connection con = DriverManager.getConnection(host, uName, uPass); 
+ 
+        Statement stmt = con.createStatement(); 
+      } 
+ 
+      catch(SQLException err){ 
+        System.out.println(err.getMessage); 
+      } 
+    } 
+    \\ code for elements of data entry form down here 
+    }
+
+where "host" is the JDBC URL as a string, and uName and uPass are strings for the username and password required to connect to the database. The Statement will handle execution of SQL queries, as explained later in this documentation. 
+ 
+Retrieving and sending information to and from the database should all be handled in the try block of the method where the connection is made. The method can then be called whenever transfer of information is needed. For instance, you can add data to the tables by creating a string for the SQL query and then using the method stmt.executeUpdate(string). The following code would add the strings for variables "value1" and "value2" to a table, TableName, with two columns, column1 and column2. Note that this is bad practice for a larger application because of the risk of SQL Injection, but that is not a concern for the present scale of the project.
+
+    String string1 = "some name" 
+    String string2 = "some description" 
+ 
+    String insertData = "INSERT INTO public.\"TableName\"(column1, column2)" 
+                            + "VALUES (" + string1 + ", " + string2 ")"; 
+    stmt.executeUpdate(insertData)
+
+Retrieving information is somewhat more complicated, because the associated method,  stmt.executeQuery(), returns data as a ResultSet. A ResultSet depends on the connection that produced it and data contained within it cannot be accessed outside of the method. To flexibly access information from a database, the ResultSet can easily be written to an ArrayList. Add the following import statements: 
+
+    import java.sql.ResultSet; 
+    import java.util.ArrayList;
+
+Initialize the ArrayList at whichever level it will be used:
+
+    String getData = "SELECT DISTINCT " + column + " FROM " + table; 
+ 
+    ResultSet dataSet = stmt.executeQuery(getData); 
+    while(dataSet.next()){ 
+      dataArray.add(dataSet.getString(column)); 
+    }
+
+This will return an ArrayList with all the entries from some column in some table, defined elsewhere. The values in the ArrayList can be accessed outside of the method containing the connection. Note that the example code uses variables for most columns, tables, and values because this allows for greatest flexibility of code. This makes it much easier to design and edit a functional, easy-to-use data entry form. 
+ 
+Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from.
+
+To create use a pre-built version of this, navigate to CIM-Identities/SQL and Java code docs/DataEntry/dist/DataEntry.jar and enter your password (assuming you have already launched the executable to create the tables).  Again, if you encounter a "No suitable driver found" error, this means you must first launch the executable CIM-Identities/SQL and Java code docs/DataEntry/dist/lib/postgresql-9.2-1002.jdbc4.jar.
