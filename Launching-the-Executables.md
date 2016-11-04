@@ -15,14 +15,14 @@ The first thing that the reader should understand about the CIM is how identitie
  
 The other means to manage identities is by use of the Names class. The Names class has an attribute of name  optional associations to the NameType class, and the NameTypeAuthority class. The use of the Names class enables uniquely identifying an entity when a GUID is not available. By rule, in the CIM one must use either IdentifiedObject or the Names class. However, they may also be used together. This can be helpful because not only can one see the unique GUID that has been applied to an entity, one could also manage what the source of this ID was, for example, was this ID provided by the vendor or was this assigned by the utility? For the purposes of this application both are used together. The schema view of the eXtensible Schema Definition (XSD) for this relationship is shown in the figure below. 
  
-![CIM XSD](http://imgur.com/YtkfhcR)
+![CIM XSD](http://i.imgur.com/YtkfhcR.png)
  
 Creating the Database 
  
 Each class of the CIM can be converted to a table in a database, where simple categories such as "description" or "name" are represented as columns in the table and dependent classes are represented as new tables linked to the parent by a foreign key. The Identity table should contain a GUID – ideally the mRID – and, for data entry via a form, some means of indexing. This GUID will be the primary key for the Identity table, and the foreign key passed down to dependent tables. 
  
-Image
+![UML Model](http://i.imgur.com/SVmGmaJ.png)
  
 Above is a reverse engineered UML model representing the database, with the foreign keys shown as links.  
  
-The SQL commands for a pre-made version of this are available on the CIM-Identities GitHub under the folder "SQL and Java Code docs." However, for this particular database to work in conjunction with the Java provided, you should add an automatically incrementing column named "entry" to the Identity table. This column is not essential for storing data and does not represent best practice, but was used in Java for retrieving a randomly generated UUID.
+For a premade version of this, navigate to SQL and Java code docs/CreateTable/dist and launch the CreateTable.jar executable.  Please note, however, that you may first need to execute the driver file: CIM-Identities/SQL and Java code docs/CreateTable/dist/lib/postgresql-9.2-1002.jdbc4.jar. What this does is prompt you for your PostgreSQL password and then creates the aforementioned database, relations and attributes in your local PostgreSQL server.
