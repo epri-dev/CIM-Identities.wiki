@@ -45,7 +45,7 @@ The next step towards creating a useful database is linking it to a Java entry f
  
 First create the GUI for the data entry form.  This can be done through the Java Swing class, and NetBeans has a GUI for quickly creating and editing Swing applications.
 
-![Swing Application](http://i.imgur.com/10XlHIy.png)
+![Swing Application](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Swing%20App.png)
 
 Next, a connection to the database must be made. This can be done directly in the code, or through a GUI.  If you want to go through the GUI:  In the Projects window, click the "Services" tab, then right click "Database" and select "New Connection," then select PostgreSQL and click next.  
 
@@ -53,11 +53,11 @@ Next, a connection to the database must be made. This can be done directly in th
 
 For PostgreSQL, most of the default information is correct, but you must replace "postgres" with your database name at the end of the JDBC URL, as highlighted below.
 
-![Connection Wizard](http://i.imgur.com/fjYmou3.png)
+![Connection Wizard](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Conn%20Wizard.png)
 
 Complete the connection wizard. Make sure the PostgreSQL JDBC Driver is in your project's library. If it's not there, simply right click "Libraries" in the Projects window to the left and select "Add Library." Select PostgreSQL JDBC Driver from the collection and choose "Add Library."
 
-![Add JDBC Driver](http://i.imgur.com/kTzyQpd.png)
+![Add JDBC Driver](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Add%20Library.png)
 
 To connect the database to your data entry form, use the code:
 
@@ -140,11 +140,11 @@ Add the following line to the ***pg_hba.conf*** server. This will allow connecti
 Next, you'll want to change the listen address in ***postgresql.conf***.  By default this is typically "localhost" so change this to 
     listen_addresses = '*'
 
-![Editing the config file](http://i.imgur.com/NRNXBan.png)
+![Editing the config file](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Postgresql_conf.PNG)
 
 Finally, you'll want to make sure your Firewall is set up to allow connections from whichever port you use (by default, this is port #5432) by changing your "Inbound Rule" to allow TCP connections from that port.
 
-![Firewall](http://i.imgur.com/KJMEgMs.png)
+![Firewall](http://https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Firewall.PNG)
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 
@@ -156,17 +156,17 @@ Unfortunately, creating a web application isn't as simple as launching an execut
 
 Once you have GlassFish installed, it's time to create the web application, so open up NetBeans and start up a New Project.
 
-![Java Web Application](http://i.imgur.com/Be5W9K8.png)
+![Java Web Application](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/JavaWebApp.PNG)
 
 Give it a name and click next, and on the next screen make sure you have selected GlassFish server:
 
-![GlassFish Server Select](http://i.imgur.com/yaSxt7i.png)
+![GlassFish Server Select](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/GlassFishSelect.PNG)
 
 Click "Next" and "Finish" and let it begin putting your project together.  Once it's finished, you'll see that you now have an index.html file.  This won't be needed so go ahead and delete it.  Instead, right click on your project the in the Project tab and select "New" and "JSP".
 
-![Remove index.html to create index.jsp](http://i.imgur.com/aq19Z1L.png)
+![Remove index.html to create index.jsp](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Delete%20HTML.PNG)
 
-![New JSP file](http://i.imgur.com/A6eh7FS.png)
+![New JSP file](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/New%20JSP.PNG)
 
 This JSP file is going to be a mixture of HTML, CSS, Java, and Javascript.  [Index.jsp](https://github.com/epri-dev/CIM-Identities/blob/master/WebDataEntry/web/index.jsp) is the one used for this project, and you can get an idea for how to create your own JSP from there.  JSPs work similar to PHP files, where you use code to dynamically alter content of a web page.  You can create what is called "Code Islands" to execute certain tasks in between elements of HTML.  In this project, index.jsp was used in combination with [DBConn.java](https://github.com/epri-dev/CIM-Identities/blob/master/WebDataEntry/src/java/WebDataEntry/pdlo/jsp/DBConn.java) to replicate a pared-down version of the Swing Application using a web interface.
 
