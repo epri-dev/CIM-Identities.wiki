@@ -25,7 +25,7 @@ The first thing that the reader should understand about the CIM is how identitie
  
 The other means to manage identities is by use of the Names class. The Names class has an attribute of name  optional associations to the NameType class, and the NameTypeAuthority class. The use of the Names class enables uniquely identifying an entity when a GUID is not available. By rule, in the CIM one must use either IdentifiedObject or the Names class. However, they may also be used together. This can be helpful because not only can one see the unique GUID that has been applied to an entity, one could also manage what the source of this ID was, for example, was this ID provided by the vendor or was this assigned by the utility? For the purposes of this application both are used together. The schema view of the eXtensible Schema Definition (XSD) for this relationship is shown in the figure below. 
  
-![CIM XSD](http://https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/CIM%20Schema.png)
+![CIM XSD](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/CIM%20Schema.png)
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Creating the Database 
