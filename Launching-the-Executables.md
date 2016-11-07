@@ -49,7 +49,7 @@ First create the GUI for the data entry form.  This can be done through the Java
 
 Next, a connection to the database must be made. This can be done directly in the code, or through a GUI.  If you want to go through the GUI:  In the Projects window, click the "Services" tab, then right click "Database" and select "New Connection," then select PostgreSQL and click next.  
 
-![](http://i.imgur.com/ZyFM9GJ.png)
+![](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/GUI%20DB%20Conn.png)
 
 For PostgreSQL, most of the default information is correct, but you must replace "postgres" with your database name at the end of the JDBC URL, as highlighted below.
 
@@ -144,7 +144,7 @@ Next, you'll want to change the listen address in ***postgresql.conf***.  By def
 
 Finally, you'll want to make sure your Firewall is set up to allow connections from whichever port you use (by default, this is port #5432) by changing your "Inbound Rule" to allow TCP connections from that port.
 
-![Firewall](http://https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Firewall.PNG)
+![Firewall](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Firewall.PNG)
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 
