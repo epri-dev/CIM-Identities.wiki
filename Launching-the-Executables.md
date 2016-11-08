@@ -173,3 +173,5 @@ This JSP file is going to be a mixture of HTML, CSS, Java, and Javascript.  [Ind
 Note that rather than use the GUI to establish a connection to the Database, code is used to make that connection instead.  This code could be further altered so that rather than hardcode in the credentials, a page is launched on startup requiring credentials to be put in.  In this case, it may be easier purchase or use a [free DNS](http://www.noip.com/free) for the machine you are logging into and then modify the code to require user input for host-machine name and database password.
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
+
+### Running WebDataEntry
