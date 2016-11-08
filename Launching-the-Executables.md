@@ -185,3 +185,5 @@ After cloning the GitHub directory to your desktop, open up NetBeans and proceed
 ![Open Web Project](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Open%20Web%20Project.PNG)
 
 From here, you can make whatever changes you feel are necessary or leave it as is.  When you are ready to launch, click Run Project (it looks a bit like the "play" button on a TV Remote).  This starts up the GlassFish server and deploys the web app to the server using directory deployment before opening your web browser at the index page.
+
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
