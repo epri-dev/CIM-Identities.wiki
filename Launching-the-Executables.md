@@ -7,6 +7,7 @@
 6. [Remote Access via Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#remote-access-via-web-application)
   * [Configuring your PostgreSQL Database for Remote Access](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#configuring-your-postgresql-database-for-remote-access) 
   * [Creating the Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-web-application)
+  * [Accessing WebDataEntry](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#running-webdataentry)
 
 ## Software Needed
 * [PostgreSQL](https://www.postgresql.org/)
@@ -175,3 +176,12 @@ Note that rather than use the GUI to establish a connection to the Database, cod
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 
 ### Running WebDataEntry
+
+In order to access the project, you will need:
+* [NetBeans and JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk-netbeans-jsp-142931.html)
+* [Glassfish](http://www.oracle.com/technetwork/middleware/glassfish/downloads/index.html)
+
+After cloning the GitHub directory to your desktop, open up NetBeans and proceed to File > Open Project.
+![Open Web Project](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Open%20Web%20Project.PNG)
+
+From here, you can make whatever changes you feel are necessary or leave it as is.  When you are ready to launch, click Run Project (it looks a bit like the "play" button on a TV Remote).  This starts up the GlassFish server and deploys the web app to the server using directory deployment before opening your web browser at the index page.
