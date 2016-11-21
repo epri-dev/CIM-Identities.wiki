@@ -120,8 +120,6 @@ However, the ArrayList unfortunately doesn't store data in a sorted order, nor d
     Set<String> set = new LinkedHashSet<String>(forCombo);
     set.retainAll(new LinkedHashSet<String>(toRetain));
     forCombo = new ArrayList<String>(set);
- 
-Unfortunately, as mentioned before, using so many extra data structures, even with a runtime of O(NlogN) can be incredibly expensive, and as the data grows, computational need will increase.  As a result, only the one data structure was used, with a single O(N) check through the ArrayList to see if that value was already there.
 
 Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from.
 
