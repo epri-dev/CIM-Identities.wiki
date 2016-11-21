@@ -29,6 +29,7 @@ _Future functionality to consider implementing:_
 *  Switched UUID from "ON DELETE NO ACTION" to "ON DELETE CASCADE" so that deleting a UUID would delete its entries in the other tables.
 
 **WebDataEntry**
+* The web page has a new look!  CSS and Bootstrap have been implemented to give the web application a more fluid and appealing design.
 * Added dropdown menus similar to combo boxes from the Swing Application.
 * Added algorithm for eliminating duplicates from the dropdown selection menu in O(NlogN) time in case of large sets of data.
 * Further fleshed out the web application by adding hyperlinks to view all data currently in the table.  Will eventually add on delete capability, as well as viewing data by certain criteria. 
