@@ -113,7 +113,7 @@ Initialize the ArrayList at whichever level it will be used:
 
 This will return an ArrayList with all the entries from some column in some table, defined elsewhere. The values in the ArrayList can be accessed outside of the method containing the connection. Note that the example code uses variables for most columns, tables, and values because this allows for greatest flexibility of code. This makes it much easier to design and edit a functional, easy-to-use data entry form. 
 
-However, the ArrayList unfortunately doesn't store data in a sorted order, nor does it eliminate duplicates.  For this reason, we must create a LinkedHashSet from the List.  Rather than iterate through the list and compare each entry with one another (an O(N^2) implementation), we store the data from the ArrayList in a LinkedHashSet, and then move it back into the ArrayList so that we can access the data by index.  The code to do this is in a much-improved O(NlogN) time.  However, even with such a speed, this is still inefficient and future endeavors should be made to store it into a Set from the beginning.  The choice of initially using an ArrayList was made for indexing purposes.
+However, the ArrayList unfortunately doesn't store data in a sorted order, nor does it eliminate duplicates.  For this reason, we must create a LinkedHashSet from the List.  Rather than iterate through the list and compare each entry with one another (an O(N^2) implementation), we store the data from the ArrayList in a LinkedHashSet, and then move it back into the ArrayList so that we can access the data by index.  The code to do this is in a much-improved O(NlogN) time.  However, even with such a speed, this is still inefficient and future endeavors should be made to store it into a Set from the beginning.  This was the code used to sort the data, remove duplicates, and put the sorted data back into the ArrayList.
 
     Set<String> toRetain = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
     toRetain.addAll(forCombo);
@@ -121,6 +121,8 @@ However, the ArrayList unfortunately doesn't store data in a sorted order, nor d
     set.retainAll(new LinkedHashSet<String>(toRetain));
     forCombo = new ArrayList<String>(set);
  
+Unfortunately, as mentioned before, using so many extra data structures, even with a runtime of O(NlogN) can be incredibly expensive, and as the data grows, computational need will increase.  As a result, only the one data structure was used, with a single O(N) check through the ArrayList to see if that value was already there.
+
 Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from.
 
 To create use a pre-built version of this, navigate to CIM-Identities/SQL and Java code docs/DataEntry/dist/DataEntry.jar and enter your password (assuming you have already launched the executable to create the tables).  Again, if you encounter a "No suitable driver found" error, this means you must first launch the executable CIM-Identities/SQL and Java code docs/DataEntry/dist/lib/postgresql-9.2-1002.jdbc4.jar.
