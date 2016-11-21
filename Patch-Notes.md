@@ -23,5 +23,13 @@ _Future functionality to consider implementing:_
 * 	Creating a program that would take existing data from an old database and transmit it to the new one.
 
 
+# Patch Notes for 11/21/2016
 
+**CreateTable.jar**
+*  Switched UUID from "ON DELETE NO ACTION" to "ON DELETE CASCADE" so that deleting a UUID would delete its entries in the other tables.
+
+**WebDataEntry**
+* Added dropdown menus similar to combo boxes from the Swing Application.
+* Added algorithm for eliminating duplicates from the dropdown selection menu in O(NlogN) time in case of large sets of data.
+* Further fleshed out the web application by adding hyperlinks to view all data currently in the table.  Will eventually add on delete capability, as well as viewing data by certain criteria. 
 
