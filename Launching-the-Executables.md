@@ -112,6 +112,14 @@ Initialize the ArrayList at whichever level it will be used:
     }
 
 This will return an ArrayList with all the entries from some column in some table, defined elsewhere. The values in the ArrayList can be accessed outside of the method containing the connection. Note that the example code uses variables for most columns, tables, and values because this allows for greatest flexibility of code. This makes it much easier to design and edit a functional, easy-to-use data entry form. 
+
+However, the ArrayList unfortunately doesn't store data in a sorted order, nor does it eliminate duplicates.  For this reason, we must create a LinkedHashSet from the List.  Rather than iterate through the list and compared each entry with one another (an O(N^2) implementation), we store the data from the ArrayList in a LinkedHashSet, and then move it back into the ArrayList so that we can access the data by index.  The code to do this is in a much-improved O(NlogN) time.
+
+    Set<String> toRetain = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
+    toRetain.addAll(forCombo);
+    Set<String> set = new LinkedHashSet<String>(forCombo);
+    set.retainAll(new LinkedHashSet<String>(toRetain));
+    forCombo = new ArrayList<String>(set);
  
 Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from.
 
