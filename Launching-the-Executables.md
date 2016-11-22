@@ -122,7 +122,7 @@ However, the ArrayList unfortunately doesn't store data in a sorted order, nor d
     set.retainAll(new LinkedHashSet<String>(toRetain));
     forCombo = new ArrayList<String>(set);
 
-Note that even this isn't ideal.  For very large data sets, an ArrayList would take O(N) time to iterate through the list.  Instead, while developing the web application, data was stored in a TreeSet, which even its worst case scenario would run at O(logN) time, a massive increase for large sets of data.
+Note that even this isn't ideal.  For very large data sets, an ArrayList would take O(N) time to iterate through the list.  Instead, while developing the web application, data was stored in a LinkedHashSet, which even its worst case scenario would run at O(1) or constant time, a massive increase in efficiency for large sets of data.
 
 Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from.
 
@@ -219,6 +219,6 @@ Converting the Swing Application into an equivalent web application form require
                         getData.forCombo.clear();
                     %> 
             </select>
-The TreeSet data structure was chosen for several reasons, namely its O(logN) runtime and its ability to remove duplicate entries.  Another major introduction was that of adding Bootstrap so that the web application would be viewable on a mobile device or a large monitor without a big change in operation.  
+The LinkedHashSet data structure was chosen for several reasons, namely its O(1) runtime and its ability to remove duplicate entries.  Another major introduction was that of adding Bootstrap so that the web application would be viewable on a mobile device or a large monitor without a big change in operation.  
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
