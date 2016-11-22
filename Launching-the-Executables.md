@@ -121,6 +121,8 @@ However, the ArrayList unfortunately doesn't store data in a sorted order, nor d
     set.retainAll(new LinkedHashSet<String>(toRetain));
     forCombo = new ArrayList<String>(set);
 
+Note that even this isn't ideal.  For very large data sets, an ArrayList would take O(N) time to iterate through the list.  Instead, while developing the web application, data was stored in a TreeSet, which even its worst case scenario would run at O(logN) time, a massive increase for large sets of data.
+
 Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from.
 
 To create use a pre-built version of this, navigate to CIM-Identities/SQL and Java code docs/DataEntry/dist/DataEntry.jar and enter your password (assuming you have already launched the executable to create the tables).  Again, if you encounter a "No suitable driver found" error, this means you must first launch the executable CIM-Identities/SQL and Java code docs/DataEntry/dist/lib/postgresql-9.2-1002.jdbc4.jar.
@@ -196,3 +198,24 @@ After cloning the GitHub directory to your desktop, open up NetBeans and proceed
 From here, you can make whatever changes you feel are necessary or leave it as is.  When you are ready to launch, click Run Project (it looks a bit like the "play" button on a TV Remote).  This starts up the GlassFish server and deploys the web app to the server using directory deployment before opening your web browser at the index page.
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
+
+### Code Differences Between Web Application and Swing Application
+
+Converting the Swing Application into an equivalent web application form required creating a JSP file that would run Java on the backend to communicate with the database, and HTML/CSS/JavaScript on the front end to create a presentable format.  The code for the ComboBoxes in the Swing Application was converted over from using an ArrayList to using a TreeSet instead, decreasing server load.  The code to create the combo boxes instead used the "select" HTML tag and looped through the TreeSet to dynamically create entries to choose from.  
+
+    <select name="nt_des" onchange="chooseNTDes(this)">
+                <option value=""></option>
+                 <%    
+                    getData.connect("nt_description", "\"NameType\"");
+                    Iterator itnd = getData.forCombo.iterator();
+                    while (itnd.hasNext()) {
+                        Object object = itnd.next();
+                    %><option value="<%
+                        out.println(object); %>
+                        "><% out.println(object); %>
+                    </option> <%
+                        }
+                        getData.forCombo.clear();
+                    %> 
+            </select>
+The TreeSet data structure was chosen for several reasons, namely its O(logN) runtime and its ability to remove duplicate entries.
