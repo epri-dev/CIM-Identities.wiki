@@ -8,6 +8,7 @@
   * [Configuring your PostgreSQL Database for Remote Access](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#configuring-your-postgresql-database-for-remote-access) 
   * [Creating the Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-web-application)
   * [Accessing WebDataEntry](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#running-webdataentry)
+  * [Code Differences Between Web Application and Swing Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#code-differences-between-web-application-and-swing-application)
 
 ## Software Needed
 * [PostgreSQL](https://www.postgresql.org/)
@@ -218,4 +219,6 @@ Converting the Swing Application into an equivalent web application form require
                         getData.forCombo.clear();
                     %> 
             </select>
-The TreeSet data structure was chosen for several reasons, namely its O(logN) runtime and its ability to remove duplicate entries.
+The TreeSet data structure was chosen for several reasons, namely its O(logN) runtime and its ability to remove duplicate entries.  Another major introduction was that of adding Bootstrap so that the web application would be viewable on a mobile device or a large monitor without a big change in operation.  
+
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
