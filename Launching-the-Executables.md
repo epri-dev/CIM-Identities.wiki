@@ -129,6 +129,21 @@ Once you've constructed a method that can retrieve or send data, it can be calle
 To create use a pre-built version of this, navigate to CIM-Identities/SQL and Java code docs/DataEntry/dist/DataEntry.jar and enter your password (assuming you have already launched the executable to create the tables).  Again, if you encounter a "No suitable driver found" error, this means you must first launch the executable CIM-Identities/SQL and Java code docs/DataEntry/dist/lib/postgresql-9.2-1002.jdbc4.jar.
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
+### Adding Modification/Delete Capabilities to the Form
+
+In order to delete or modify entry in a database, it is necessary that the database contain a unique identifier referred to as the "Primary Key", in this case the mRID.  While one table will list the mRID as the Primary Key only, all other tables containing it should list it not only as the Primary Key, but as a Foreign Key referencing the "master" table containing that Primary Key.  In this case, the Primary Key (id_pkey) is located in the Identity table.  To maintain data integrity within the entire database, all references to id_pkey are set to "ON UPDATE CASCADE NO DELETE CASCADE" so that all entries relating to that mRID are altered/removed.
+
+With this in mind, in order to modify or delete any information in the database, it is necessary that one manually enter the UUID in the provided field when selecting "Modify" or "Delete" or else an error message simply stating "Invalid argument" will pop up.  Some key takeaways here are:
+* When deleting, only enter the mRID
+* When modifying, it is the same as if creating a new entry, but mRID but be provided.
+  * If you leave any field blank on modification, it will overwrite the previous field with a blank entry.
+
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
+### View Database Capability
+
+The goal of this application is to prevent the user from needing to know how to use SQL or have to deal with using PostgreSQL outside of its initial setup.  To that end, functionality to view the database table was added to the application.  In order to view the data, simply go to the second tab and check the box at the bottom labeled "Show Data."  This is set by default to show only 10 entries, but that number can be changed by the user by manually entering a number in the "Rows per page" field.  The user can navigate the entries by pressing the "Previous" or "Next" buttons, or manually entering a page number.  These entries are sorted alphabetically by Name.  At this time there are no options to transport the data from the table into a csv file.
+
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Remote access via Web Application
 
 Up until now, the tutorial has been assuming that the user is accessing and modifying the database that is hosted on their local machine.  This is fine, however, in the real world it is much more likely that a database would be hosted on a server either hosted in-house or at a remote location.  Therefore, the next logical step in this process is to create a database that can be accessed remotely.  
