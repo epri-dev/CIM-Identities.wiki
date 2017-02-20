@@ -4,6 +4,8 @@
 3. [Understanding CIM Identities](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#understanding-cim-identities)
 4. [Creating the Database](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-database)
 5. [Creating Data Entry Form with Java](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-a-data-entry-form-with-java)
+  * [Adding Modification/Delete Capabilities to the Form](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#adding-modificationdelete-capabilities-to-the-form)
+  *  [Database View](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#view-database-capability)
 6. [Remote Access via Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#remote-access-via-web-application)
   * [Configuring your PostgreSQL Database for Remote Access](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#configuring-your-postgresql-database-for-remote-access) 
   * [Creating the Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-web-application)
