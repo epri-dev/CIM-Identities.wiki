@@ -140,10 +140,18 @@ With this in mind, in order to modify or delete any information in the database,
 * When modifying, it is the same as if creating a new entry, but mRID but be provided.
   * If you leave any field blank on modification, it will overwrite the previous field with a blank entry.
 
+![Insert View](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/insertView.JPG)
+
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ### View Database Capability
 
-The goal of this application is to prevent the user from needing to know how to use SQL or have to deal with using PostgreSQL outside of its initial setup.  To that end, functionality to view the database table was added to the application.  In order to view the data, simply go to the second tab and check the box at the bottom labeled "Show Data."  This is set by default to show only 10 entries, but that number can be changed by the user by manually entering a number in the "Rows per page" field.  The user can navigate the entries by pressing the "Previous" or "Next" buttons, or manually entering a page number.  These entries are sorted alphabetically by Name.  At this time there are no options to transport the data from the table into a csv file.
+The goal of this application is to prevent the user from needing to know how to use SQL or have to deal with using PostgreSQL outside of its initial setup.  To that end, functionality to view the database table was added to the application.  
+
+![Default Table View](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/defaultTableView.JPG)
+
+In order to view the data, simply go to the second tab and check the box at the bottom labeled "Show Data."  This is set by default to show only 30 entries, but that number can be changed by the user by manually entering a number in the "Rows per page" field.  The user can navigate the entries by pressing the "Previous" or "Next" buttons, or manually entering a page number.  These entries are sorted alphabetically by Name.  At this time there are no options to transport the data from the table into a csv file.
+
+![Table View with data](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/tableView.JPG)
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Remote access via Web Application
