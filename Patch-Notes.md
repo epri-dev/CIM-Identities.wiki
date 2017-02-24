@@ -34,3 +34,12 @@ _Future functionality to consider implementing:_
 * Added algorithm for eliminating duplicates from the dropdown selection menu in O(1) time in case of large sets of data.
 * Further fleshed out the web application by adding hyperlinks to view all data currently in the table.  Will eventually add on delete capability, as well as viewing data by certain criteria. 
 
+# Patch Notes for 2/24/2017
+
+* Entries are dynamically updated in the combo boxes upon insertion/deletion/modification.
+* New functionality has been added to the Insert/Modify/Deletion radio buttons.
+  * Delete now removes all fields except for the one to manually enter the UUID.
+  * Modify has all fields enabled except for the one to randomly generate UUID.
+  * “Randomly Generate” is automatically selected for Insert, while “Enter here:” Radio button is automatically selected for Modify/Delete.
+  * Combo boxes are cleared when switching from Insert or Modify to Delete, and also upon submission of data.
+* “Export to .csv” button added to “View Database” tab.  This creates a csv file in the projet’s main directory that can be opened in Excel and modified as the user wishes without affecting the database.
