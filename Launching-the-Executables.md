@@ -154,6 +154,12 @@ In order to view the data, simply go to the second tab and check the box at the 
 ![Table View with data](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/tableView.JPG)
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
+### Exporting Data
+
+After a while it became apparent that a database didn't do much good without also having the ability to see and manipulate the data as the user saw fit.  As a result, the ability to port the data as a .csv file was created.  This will create a .csv file in the main directory of the application that can then be opened in Excel or an equivalent program for easier manipulation of data.
+
+![CSV Export](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/csvExport.JPG)
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Remote access via Web Application
 
 Up until now, the tutorial has been assuming that the user is accessing and modifying the database that is hosted on their local machine.  This is fine, however, in the real world it is much more likely that a database would be hosted on a server either hosted in-house or at a remote location.  Therefore, the next logical step in this process is to create a database that can be accessed remotely.  
