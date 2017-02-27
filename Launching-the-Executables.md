@@ -6,6 +6,7 @@
 5. [Creating Data Entry Form with Java](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-a-data-entry-form-with-java)
   * [Adding Modification/Delete Capabilities to the Form](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#adding-modificationdelete-capabilities-to-the-form)
   *  [Database View](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#view-database-capability)
+  *  [Exporting Data](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#exporting-data)
 6. [Remote Access via Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#remote-access-via-web-application)
   * [Configuring your PostgreSQL Database for Remote Access](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#configuring-your-postgresql-database-for-remote-access) 
   * [Creating the Web Application](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables#creating-the-web-application)
@@ -159,6 +160,7 @@ In order to view the data, simply go to the second tab and check the box at the 
 After a while it became apparent that a database didn't do much good without also having the ability to see and manipulate the data as the user saw fit.  As a result, the ability to port the data as a .csv file was created.  This will create a .csv file in the main directory of the application that can then be opened in Excel or an equivalent program for easier manipulation of data.
 
 ![CSV Export](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/csvExport.JPG)
+
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Launching-the-Executables)
 ## Remote access via Web Application
 
