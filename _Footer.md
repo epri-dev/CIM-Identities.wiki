@@ -1,1 +1,1 @@
-Terms of Use:  This work is licensed under a [Creative Commons Attribution International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).  It is attributed to [Electric Power Research Institute (EPRI)](http://www.epri.com/Pages/Default.aspx).
+Terms of Use:  This work is licensed under a [Creative Commons Attribution International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) by [Electric Power Research Institute (EPRI)](http://www.epri.com/Pages/Default.aspx).
