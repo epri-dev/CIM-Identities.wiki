@@ -95,4 +95,11 @@ To create the SOAP web service in NetBeans, start a **New Project** and select *
 ***Note***  
 * Since the WSDL in this case relies on pre-built XSDs, an error message may appear because it was unable to find the XSDs.  Therefore it is advised that a directory named "xsd" is within the same directory as the wsdl file, with the proper XSDs also located within that directory.
 
+![File structure](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/WSTutorial1.png)
+![File structure](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/WSTutorial2.png)
 
+Be mindful of error messages received during this process.  For instance, a common error could be the following:
+
+![Error message](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/WSTutorial3.png)
+
+This was due to the namespaces not being properly assigned.  Namespace names must be consistent, so anything changed in one XSD should be changed in another if they’re referencing the same namespace (this may sound like common sense, but it’s an easy mix-up to make with so many different namespaces being used).
