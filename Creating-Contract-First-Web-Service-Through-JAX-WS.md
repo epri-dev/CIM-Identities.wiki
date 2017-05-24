@@ -1,7 +1,8 @@
 # CIM Identities Web Service : Using IEC 61968-100 Standard
 
 ## Table of Contents
-1. [Why use a Web Service?](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#Why-use-a-web-service)
+1. [Why use a Web Service?](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#why-use-a-web-service)
+2. [Common Information Model IEC 61968 Messages]()
 
 ## Why use a Web Service?
 When researching different aspects about the project, the question came up:  Why do this is as a web service instead of directly connecting to a database?  A quick search of the question online pulled up this response on Stack Overflow
