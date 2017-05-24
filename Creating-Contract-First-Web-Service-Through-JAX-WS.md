@@ -3,8 +3,11 @@
 ## Table of Contents
 1. [Why use a Web Service?](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#why-use-a-web-service)
 2. [Common Information Model IEC 61968 Messages](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#common-information-model-iec-61968-messages)
+
   a. [Header](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#header)
+
   b. [Payload](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#payload)
+
   c. [Reply](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#reply)
 
 ## Why use a Web Service?
