@@ -92,6 +92,7 @@ Most Java web applications consist of two separate applications: the web service
 
 To create the SOAP web service in NetBeans, start a **New Project** and select **Java Web** under categories, and then **Web Application** under Projects.  This will create an index.html file that isn’t needed, so feel free to delete that.  In the Navigator, right click the project and select **“New”** -> **“Web Service from WSDL”** and select the WSDL file being used as the base.  
 
-***Note***:  Since the WSDL in this case relies on pre-built XSDs, an error message may appear because it was unable to find the XSDs.  Therefore it is advised that a directory named "xsd" is within the same directory as the wsdl file, with the proper XSDs also located within that directory.
+***Note***  
+* Since the WSDL in this case relies on pre-built XSDs, an error message may appear because it was unable to find the XSDs.  Therefore it is advised that a directory named "xsd" is within the same directory as the wsdl file, with the proper XSDs also located within that directory.
 
 
