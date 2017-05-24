@@ -1,1 +1,51 @@
-tbw
+# CIM Identities Web Service : Using IEC 61968-100 Standard
+
+## Table of Contents
+1. [Why use a Web Service?](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#Why-use-a-web-service?)
+
+## Why use a Web Service?
+When researching different aspects about the project, the question came up:  Why do this is as a web service instead of directly connecting to a database?  A quick search of the question online pulled up this response on Stack Overflow
+
+1.	Security. You're not granting DB access to anyone but web server/app user.
+This is extra important when you have tons of users. You avoid the pain of user/role maintenance on DB side.
+2.	DB load reduction. Web service can cache the data it retrieved from DB.
+3.	Ability for fault tolerance - the service can switch between primary/DR data sources without having details of fail-over be implemented by service consumers.
+4.	Scalability - the service can spread requests between several parallel data sources without having details of the resource picking be implemented by service consumers.
+5.	Encapsulation. You can change underlying DB implementation without impacting service users.
+6.	Data enrichment (this includes anything from client customization to localization to internalization). Basically any of these might be useful but any of them is a major load on database and often very hard to implement inside a DB.
+7.	May or may not apply to you - certain architecture decisions are not DB aces friendly. E.g. Java Servers running on Unix have an easy access to a database, whereas a java client running on a Windows PC is not database aware nor do you possibly want it to be.
+8.	Portability. Your clients may not all be on the same platform/architecture/language. Re-creating a good data access layer in each one of those is harder (since it must take into account such issues as above-mentioned failovers/etc...) than building a consumer layer for a web service.
+9.	Performance tuning. Assuming the alternative is clients running their own queries (and not pre-canned stored procedures), you can be 100% sure that they will start using less than optimal queries. Also, if the web service bounds the set of allowable queries, it can help with your database tuning significantly. I must add that this logic is equally applicable to stored procedures, not unique to web services.
+
+**What about this Web Service vs Client stuff?**
+
+There are two major pieces of a Web Service.  One is the Web Service Application itself, and another is the Web Service client.  The Web Service Application is in charge of defining the data (what type is it, what does it look like, etc.) and handles the direct connection to the database, while the client application is what the customer sees, i.e. the GUI (Graphical User Interface) that they use to send data to the server.  The client is responsible for obtaining the data, and then the Web Service takes that data and handles the rest.
+
+It is because of this that a client can get away with using an older version of software despite changes to the underlying Web Service.  
+
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS)
+
+## Common Information Model IEC 61968 Messages
+### Header
+
+**Required Fields**:
+* Verb
+* Noun
+* (if User) UserID
+* (if Property) Name
+
+**Optional Fields**:
+* Revision
+* ReplayDetection
+* Context
+* Timestamp
+* Source
+* AsyncReplyFlag
+* ReplyAddress
+* AckRequired
+* User
+* MessageID
+* CorrelationID
+* Comment
+* Property
+* other
