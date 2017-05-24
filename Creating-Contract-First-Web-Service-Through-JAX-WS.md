@@ -6,7 +6,7 @@
     1. [Header](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#header)
     1. [Payload](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#payload)
     1. [Reply](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#reply)
-
+3. [Web Service Application Creation](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#web-service-application-creation)
 ## Why use a Web Service?
 When researching different aspects about the project, the question came up:  Why do this is as a web service instead of directly connecting to a database?  A quick search of the question online pulled up this response on Stack Overflow
 
@@ -74,3 +74,18 @@ It is because of this that a client can get away with using an older version of 
 The only required part of the Reply is the Result, which is either “OK”, “PARTIAL”, or “FAILED”.  In this particular application, “PARTIAL” shouldn’t be possible, so check for reply.value.getResult().equals(“OK”) or “FAILED”.  The “FAILED” message should only appear upon some type of user-error or data connection error, therefore even exceptions should call the web service methods.
 
 [Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS)
+
+## Web Service Application Creation
+
+Most Java web applications consist of two separate applications: the web service and web service client.  The web service contains the WSDL and XSD(s), as well as the Java files that describe those XSDs and their implementation.  Put simply, the Web Service contains the generic information for using the Web Service, while the client would have more flexibility depending on the developer.
+
+**Web Service**:
+* Defines the structure of the data and what data is expected
+* Implements the methods described in the WSDL
+* Implements getter/setter methods for classes that represent each element in the XSDs
+
+**Web Service Client**:
+* Custom-tailored application that makes use of the existing WSDL/XSDs
+* Invokes methods in the Web Service that are defined in the WSDL, such as *createdCIMIdentitiesRequest()*
+
+# Creating the Web Service in NetBeans
