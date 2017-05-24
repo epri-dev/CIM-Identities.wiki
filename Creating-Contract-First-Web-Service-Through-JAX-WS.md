@@ -2,7 +2,7 @@
 
 ## Table of Contents
 1. [Why use a Web Service?](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#why-use-a-web-service)
-2. [Common Information Model IEC 61968 Messages]()
+2. [Common Information Model IEC 61968 Messages](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS#common-information-model-iec-61968-messages)
 
 ## Why use a Web Service?
 When researching different aspects about the project, the question came up:  Why do this is as a web service instead of directly connecting to a database?  A quick search of the question online pulled up this response on Stack Overflow
@@ -50,3 +50,24 @@ It is because of this that a client can get away with using an older version of 
 * Comment
 * Property
 * other
+
+### Payload
+
+**Required Fields**:
+* None
+
+**Optional Fields**:
+* Format (Hint as to format of payload e.g. XML, RDF, SVF, PDF, etc.)
+* Other (For XML payload, usually CIM profiles defined using an XSD in a profile specific namespace)
+* OperationSet
+* Compressed
+* ID
+  * idType
+  * idAuthority
+  * kind
+
+### Reply
+
+The only required part of the Reply is the Result, which is either “OK”, “PARTIAL”, or “FAILED”.  In this particular application, “PARTIAL” shouldn’t be possible, so check for reply.value.getResult().equals(“OK”) or “FAILED”.  The “FAILED” message should only appear upon some type of user-error or data connection error, therefore even exceptions should call the web service methods.
+
+[Back to the top](https://github.com/epri-dev/CIM-Identities/wiki/Creating-Contract-First-Web-Service-Through-JAX-WS)
