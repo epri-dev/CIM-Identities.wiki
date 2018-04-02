@@ -30,3 +30,120 @@ Complete the connection wizard. Make sure the PostgreSQL JDBC Driver is in your 
 
 ![Add Library](https://github.com/epri-dev/CIM-Identities/blob/master/add-library.png)
 
+![Available libraries](https://github.com/epri-dev/CIM-Identities/blob/master/Available-libraries.png)
+
+To connect the database to your data entry form, use the code 
+
+ 
+
+import java.sql.Connection; 
+
+import java.sql.DriverManager; 
+
+import java.sql.SQLException; 
+
+Import java.sql.Statement; 
+
+ 
+
+public yourclassname(){ 
+
+ 
+
+\\ init code for data entry form up here 
+
+ 
+
+public void methodname (){  
+
+  
+
+try{ 
+
+Connection con = DriverManager.getConnection(host, uName, uPass); 
+
+ 
+
+Statement stmt = con.createStatement(); 
+
+} 
+
+ 
+
+catch(SQLException err){ 
+
+System.out.println(err.getMessage); 
+
+} 
+
+} 
+
+\\ code for elements of data entry form down here 
+
+} 
+
+ 
+
+where "host" is the JDBC URL as a string, and uName and uPass are strings for the username and password required to connect to the database. The Statement will handle execution of SQL queries, as explained later in this documentation. 
+
+ 
+
+Retrieving and sending information to and from the database should all be handled in the try block of the method where the connection is made. The method can then be called whenever transfer of information is needed. For instance, you can add data to the tables by creating a string for the SQL query and then using the method stmt.executeUpdate(string). The following code would add the strings for variables "value1" and "value2" to a table, TableName, with two columns, column1 and column2. Note that this is bad practice for a larger application because of the risk of SQL Injection, but that is not a concern for the present scale of the project. 
+
+ 
+
+String string1 = "some name" 
+
+String string2 = "some description" 
+
+ 
+
+String insertData = "INSERT INTO public.\"TableName\"(column1, column2)" 
+
+                            + "VALUES (" + string1 + ", " + string2 ")"; 
+
+stmt.executeUpdate(insertData); 
+
+ 
+
+Retrieving information is somewhat more complicated, because the associated method,  stmt.executeQuery(), returns data as a ResultSet. A ResultSet depends on the connection that produced it and data contained within it cannot be accessed outside of the method. To flexibly access information from a database, the ResultSet can easily be written to an ArrayList. Add the following import statements: 
+
+import java.sql.ResultSet; 
+
+import java.util.ArrayList; 
+
+
+Initialize the ArrayList at whichever level it will be used: 
+
+ArrayList<String> dataArray = new ArrayList<>();  
+
+Then use the following code structure after the statement initialization in the try block: 
+
+String getData = "SELECT DISTINCT " + column + " FROM " + table; 
+
+ 
+ResultSet dataSet = stmt.executeQuery(getData); 
+
+while(dataSet.next()){ 
+
+dataArray.add(dataSet.getString(column)); 
+
+} 
+
+This will return an ArrayList with all the entries from some column in some table, defined elsewhere. The values in the ArrayList can be accessed outside of the method containing the connection. Note that the example code uses variables for most columns, tables, and values because this allows for greatest flexibility of code. This makes it much easier to design and edit a functional, easy-to-use data entry form. 
+
+Once you've constructed a method that can retrieve or send data, it can be called from the swing elements that handle data. So the "Enter" button should send what the user typed into the text fields to the database, or a ComboBox might retrieve unique values from a table for the user to select from. 
+
+# Database Access as a Web Service 
+
+Some effort has been made towards implementation as a SOAP-based web service using the server Glassfish. The handling code from the prior Java form project was used as a web method, and a Java servlet was used to communicate between the web methods and a JSP page that displayed a more basic version of the Swing form design, written as HTML. Further development along this line could consist of improving the HTML design, and potentially using JSTL markup to populate HTML comboboxes to make the web form more equivalent to its Swing counterpart. Or perhaps there is some better architecture entirely for implementing database access as a web service. 
+
+The entire web service endeavor has been included on GitHub, for anyone interested in examining the architecture of an imperfect but workable implementation. 
+
+# Summary
+
+This project is a proof-of-concept that has shown the Common Information Model can be transferred to a database. The SQL-based data structure can then be interfaced with via Java and potentially then deployed as a web service, on a web site, readily accessible from anywhere. 
+
+ 
+
+In fact, implementation of the database structure is fairly simple. The code for creating SQL tables is available on GitHub; it can simply be copied into a PostgreSQL query and run. From there, a Java form can be written to connect to the database and either send user inputs back to it, or retrieve and display information from the database for the user to access. This code, too, is available on GitHub. There are many possibilities beyond what was explored in the scope of this project, both in terms of exposing the database using Java, and exposing the entire service on the web. 
