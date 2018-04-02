@@ -14,3 +14,10 @@ Each class of the CIM can be converted to a table in a database, where simple ca
 Above is a reverse engineered UML model representing the database, with the foreign keys shown as links.  
 
 The SQL commands for a pre-made version of this are available on the CIM-Identities GitHub under the folder "SQL and Java Code docs." However, for this particular database to work in conjunction with the Java provided, you should add an automatically incrementing column named "entry" to the Identity table. This column is not essential for storing data and does not represent best practice, but was used in Java for retrieving a randomly generated UUID. 
+
+# Creating the Data Entry form
+ 
+The next step towards creating a useful database is linking it to a Java entry form.  Eventually Java can be used to create a web service for the database. 
+
+First create the GUI for the data entry form.  This can be done through the Java Swing class, and NetBeans has a GUI for quickly creating and editing Swing applications. 
+
