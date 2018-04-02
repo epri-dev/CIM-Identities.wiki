@@ -7,6 +7,7 @@ The other means to manage identities is by use of the Names class. The Names cla
 # Creating the Database 
 
 Each class of the CIM can be converted to a table in a database, where simple categories such as "description" or "name" are represented as columns in the table and dependent classes are represented as new tables linked to the parent by a foreign key. The Identity table should contain a GUID – ideally the mRID – and, for data entry via a form, some means of indexing. This GUID will be the primary key for the Identity table, and the foreign key passed down to dependent tables. 
+![Table Relationships](https://github.com/epri-dev/CIM-Identities/blob/master/table-relationships.png)
 
 Above is a reverse engineered UML model representing the database, with the foreign keys shown as links.  
 
