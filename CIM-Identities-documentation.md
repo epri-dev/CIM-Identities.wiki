@@ -23,4 +23,4 @@ First create the GUI for the data entry form.  This can be done through the Java
 ![Example data entry form](https://github.com/epri-dev/CIM-Identities/blob/master/data-entry-form.png)
 
 Next, a connection to the database must be made. In the Projects window, click the "Services" tab, then right click "Database" and select "New Connection," then select PostgreSQL and click next.   
-
+![New connection wizard](https://github.com/epri-dev/CIM-Identities/blob/master/new-connection.png)
