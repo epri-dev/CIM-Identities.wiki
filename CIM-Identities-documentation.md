@@ -26,3 +26,4 @@ Next, a connection to the database must be made. In the Projects window, click t
 ![New connection wizard](https://github.com/epri-dev/CIM-Identities/blob/master/new-connection.png)
 For PostgreSQL, most of the default information is correct, but you must replace "postgres" with your database name at the end of the JDBC URL, as highlighted below. 
 ![Customize connection](https://github.com/epri-dev/CIM-Identities/blob/master/Customize-connection.png)
+Complete the connection wizard. Make sure the PostgreSQL JDBC Driver is in your project's library. If it's not there, simply right click "Libraries" in the Projects window to the left and select "Add Library." Select PostgreSQL JDBC Driver from the collection and choose "Add Library." 
