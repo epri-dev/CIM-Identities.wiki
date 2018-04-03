@@ -26,7 +26,7 @@ The tree at the top of the screen shows a history of branches, changes, and merg
 
 ![The desktop app](https://github.com/emmakbat/EPRI-Wiki-Images/blob/master/GitHub%20Desktop%20App.PNG) 
 
-###Merging Your Project###
+### Merging Your Project
 
 Open the GitHub desktop app.  Select the CIM-Identities repository.  The middle screen of the app should show any changes you've made to the folder, or read "No local changes" if no edits have been made.  Give your commit a summary and description, and select "Commit to Master."  When it's finished loading, click "Sync" toward the upper right-hand corner.
 
