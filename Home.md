@@ -6,15 +6,15 @@ Prerequisites:
 
 1. Basic understanding of SQL and PostgreSQL. Some SQL code is provided but not exhaustively explained.
 2. Basic understanding of Java
-3. Download [Netbeans] (https://netbeans.org/downloads/) and [PostgreSQL] (https://www.postgresql.org/download/) if you haven't already.
+3. Download [Netbeans](https://netbeans.org/downloads/) and [PostgreSQL](https://www.postgresql.org/download/) if you haven't already.
 
 ###Using GitHub###
 
 *apologies that the screenshots are from the EPRI-Substation-Simulator project*
 
-####Getting Started####
+###Getting Started###
 
-If you're new to GitHub, the first thing you should do is download the GitHub Desktop app here: [GitHub Desktop Download] (https://desktop.github.com/) 
+If you're new to GitHub, the first thing you should do is download the GitHub Desktop app here: [GitHub Desktop Download](https://desktop.github.com/) 
 
 Once the app is installed, open it and log in to your GitHub account. Follow the tutorial if you'd like. Then, go to the repository homepage. Click "Clone or Download," and select "Open in Desktop." The app has created a GitHub folder within your Documents folder; let it clone the repository there for ease of access. This may take some time.
 
@@ -26,7 +26,7 @@ The tree at the top of the screen shows a history of branches, changes, and merg
 
 ![The desktop app](https://github.com/emmakbat/EPRI-Wiki-Images/blob/master/GitHub%20Desktop%20App.PNG) 
 
-####Merging Your Project####
+###Merging Your Project###
 
 Open the GitHub desktop app.  Select the CIM-Identities repository.  The middle screen of the app should show any changes you've made to the folder, or read "No local changes" if no edits have been made.  Give your commit a summary and description, and select "Commit to Master."  When it's finished loading, click "Sync" toward the upper right-hand corner.
 
