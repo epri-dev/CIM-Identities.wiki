@@ -195,7 +195,7 @@ Finally, you'll want to make sure your Firewall is set up to allow connections f
 
 ### Creating the Web Application
 
-Unfortunately, creating a web application isn't as simple as launching an executable as seen with the Java Swing Application.  However, you can download the entire source directory found at [CIM-Identities/WebDataEntry](https://github.com/epri-dev/CIM-Identities/tree/master/WebDataEntry).  The reason for that is, as explained by [Oracle](https://blogs.oracle.com/chengfang/entry/how_to_run_a_war):
+Unfortunately, creating a web application isn't as simple as launching an executable as seen with the Java Swing Application.  However, you can download the entire source directory found at [CIM-Identities/CIMIdentities-w](https://github.com/epri-dev/CIM-Identities/tree/master/CIMIdentities-w).  The reason for that is, as explained by [Oracle](https://blogs.oracle.com/chengfang/entry/how_to_run_a_war):
 
 > A war file contains JSP pages, Servlet classes, static html files, and other java classes and resources.  It has to live inside of a container provided by application/web servers, just as applets are managed by a browser.  For example, you can download and install Glassfish, Tomcat, or Jboss. 
 
