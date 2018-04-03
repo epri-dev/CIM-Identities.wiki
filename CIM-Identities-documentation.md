@@ -4,12 +4,12 @@ The first thing that the reader should understand about the CIM is how identitie
 
 The other means to manage identities is by use of the Names class. The Names class has an attribute of name  optional associations to the NameType class, and the NameTypeAuthority class. The use of the Names class enables uniquely identifying an entity when a GUID is not available. By rule, in the CIM one must use either IdentifiedObject or the Names class. However, they may also be used together. This can be helpful because not only can one see the unique GUID that has been applied to an entity, one could also manage what the source of this ID was, for example, was this ID provided by the vendor or was this assigned by the utility? For the purposes of this application both are used together. The schema view of the eXtensible Schema Definition (XSD) for this relationship is shown in the figure below. 
 
-![CIM schema](https://github.com/epri-dev/CIM-Identities/blob/master/CIM-schema.png)
+![CIM schema](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/CIM-schema.png)
 
 # Creating the Database 
 
 Each class of the CIM can be converted to a table in a database, where simple categories such as "description" or "name" are represented as columns in the table and dependent classes are represented as new tables linked to the parent by a foreign key. The Identity table should contain a GUID – ideally the mRID – and, for data entry via a form, some means of indexing. This GUID will be the primary key for the Identity table, and the foreign key passed down to dependent tables. 
-![Table Relationships](https://github.com/epri-dev/CIM-Identities/blob/master/table-relationships.png)
+![Table Relationships](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/table-relationships.png)
 
 Above is a reverse engineered UML model representing the database, with the foreign keys shown as links.  
 
@@ -20,17 +20,17 @@ The SQL commands for a pre-made version of this are available on the CIM-Identit
 The next step towards creating a useful database is linking it to a Java entry form.  Eventually Java can be used to create a web service for the database. 
 
 First create the GUI for the data entry form.  This can be done through the Java Swing class, and NetBeans has a GUI for quickly creating and editing Swing applications. 
-![Example data entry form](https://github.com/epri-dev/CIM-Identities/blob/master/data-entry-form.png)
+![Example data entry form](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/data-entry-form.png)
 
 Next, a connection to the database must be made. In the Projects window, click the "Services" tab, then right click "Database" and select "New Connection," then select PostgreSQL and click next.   
-![New connection wizard](https://github.com/epri-dev/CIM-Identities/blob/master/new-connection.png)
+![New connection wizard](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/new-connection.png)
 For PostgreSQL, most of the default information is correct, but you must replace "postgres" with your database name at the end of the JDBC URL, as highlighted below. 
-![Customize connection](https://github.com/epri-dev/CIM-Identities/blob/master/Customize-connection.png)
+![Customize connection](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Customize-connection.png)
 Complete the connection wizard. Make sure the PostgreSQL JDBC Driver is in your project's library. If it's not there, simply right click "Libraries" in the Projects window to the left and select "Add Library." Select PostgreSQL JDBC Driver from the collection and choose "Add Library." 
 
-![Add Library](https://github.com/epri-dev/CIM-Identities/blob/master/add-library.png)
+![Add Library](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/add-library.png)
 
-![Available libraries](https://github.com/epri-dev/CIM-Identities/blob/master/Available-libraries.png)
+![Available libraries](https://github.com/epri-dev/CIM-Identities/blob/master/Pictures/Available-libraries.png)
 
 To connect the database to your data entry form, use the code 
 
