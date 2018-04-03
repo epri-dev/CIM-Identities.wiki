@@ -36,53 +36,38 @@ To connect the database to your data entry form, use the code
 
  
 
-import java.sql.Connection; 
+    import java.sql.Connection; 
 
-import java.sql.DriverManager; 
+    import java.sql.DriverManager; 
 
-import java.sql.SQLException; 
+    import java.sql.SQLException; 
 
-Import java.sql.Statement; 
-
- 
-
-public yourclassname(){ 
+    Import java.sql.Statement; 
 
  
 
-\\ init code for data entry form up here 
+    public yourclassname(){ 
 
- 
+      \\ init code for data entry form up here 
+      public void methodname (){  
 
-public void methodname (){  
+      try { 
 
-  
+        Connection con = DriverManager.getConnection(host, uName, uPass); 
 
-try{ 
+        Statement stmt = con.createStatement(); 
 
-Connection con = DriverManager.getConnection(host, uName, uPass); 
+      } catch(SQLException err) { 
 
- 
+        System.out.println(err.getMessage); 
 
-Statement stmt = con.createStatement(); 
+      } 
 
-} 
-
- 
-
-catch(SQLException err){ 
-
-System.out.println(err.getMessage); 
-
-} 
-
-} 
+   } 
 
 \\ code for elements of data entry form down here 
 
 } 
-
- 
 
 where "host" is the JDBC URL as a string, and uName and uPass are strings for the username and password required to connect to the database. The Statement will handle execution of SQL queries, as explained later in this documentation. 
 
