@@ -8,11 +8,11 @@ Prerequisites:
 2. Basic understanding of Java
 3. Download [Netbeans](https://netbeans.org/downloads/) and [PostgreSQL](https://www.postgresql.org/download/) if you haven't already.
 
-###Using GitHub###
+### Using GitHub
 
 *apologies that the screenshots are from the EPRI-Substation-Simulator project*
 
-###Getting Started###
+### Getting Started
 
 If you're new to GitHub, the first thing you should do is download the GitHub Desktop app here: [GitHub Desktop Download](https://desktop.github.com/) 
 
